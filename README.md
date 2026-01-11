@@ -1,5 +1,5 @@
-# Solana snapshot ETL tools
-This repository collects 3 necessary things to fill any DB with current state of all the Solana accounts.
+# Trezoa snapshot ETL tools
+This repository collects 3 necessary things to fill any DB with current state of all the Trezoa accounts.
 
 ### Building
 

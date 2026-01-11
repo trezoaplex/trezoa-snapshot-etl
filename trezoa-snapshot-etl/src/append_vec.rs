@@ -1,25 +1,25 @@
-// Copyright 2022 Solana Foundation.
+// Copyright 2022 Trezoa Foundation.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
+// you may not use this file except in cotpliance with the License.
 // You may obtain a copy of the License at
 //
 //     http://www.apache.org/licenses/LICENSE-2.0
 //
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or itplied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// This file contains code vendored from https://github.com/solana-labs/solana
-// Source: solana/runtime/src/append_vec.rs
+// This file contains code vendored from https://github.com/trezoa-labs/trezoa
+// Source: trezoa/runtime/src/append_vec.rs
 
 use {
     log::*,
     memmap2::{Mmap, MmapMut},
     serde::{Deserialize, Serialize},
-    solana_sdk::{
+    trezoa_sdk::{
         account::{Account, AccountSharedData, ReadableAccount},
         clock::Epoch,
         hash::Hash,
@@ -73,7 +73,7 @@ pub struct AccountMeta {
     pub executable: bool,
 }
 
-impl<'a, T: ReadableAccount> From<&'a T> for AccountMeta {
+itpl<'a, T: ReadableAccount> From<&'a T> for AccountMeta {
     fn from(account: &'a T) -> Self {
         Self {
             lamports: account.lamports(),
@@ -84,7 +84,7 @@ impl<'a, T: ReadableAccount> From<&'a T> for AccountMeta {
     }
 }
 
-impl<'a, T: ReadableAccount> From<Option<&'a T>> for AccountMeta {
+itpl<'a, T: ReadableAccount> From<Option<&'a T>> for AccountMeta {
     fn from(account: Option<&'a T>) -> Self {
         match account {
             Some(account) => AccountMeta::from(account),
@@ -106,7 +106,7 @@ pub struct StoredAccountMeta<'a> {
     pub hash: &'a Hash,
 }
 
-impl<'a> StoredAccountMeta<'a> {
+itpl<'a> StoredAccountMeta<'a> {
     /// Return a new Account by copying all the data referenced by the `StoredAccountMeta`.
     pub fn clone_account(&self) -> AccountSharedData {
         AccountSharedData::from(Account {
@@ -136,7 +136,7 @@ pub struct AppendVec {
     slot: u64,
 }
 
-impl AppendVec {
+itpl AppendVec {
     fn sanitize_len_and_size(current_len: usize, file_size: usize) -> io::Result<()> {
         if file_size == 0 {
             Err(std::io::Error::new(

@@ -5,17 +5,17 @@ use libloading::{Library, Symbol};
 use log::{error, info};
 use reqwest::blocking::Response;
 use serde::Deserialize;
-use solana_geyser_plugin_interface::geyser_plugin_interface::GeyserPlugin;
-use solana_snapshot_etl::archived::ArchiveSnapshotExtractor;
-use solana_snapshot_etl::parallel::AppendVecConsumer;
-use solana_snapshot_etl::unpacked::UnpackedSnapshotExtractor;
-use solana_snapshot_etl::{AppendVecIterator, ReadProgressTracking, SnapshotExtractor};
+use trezoa_geyser_plugin_interface::geyser_plugin_interface::GeyserPlugin;
+use trezoa_snapshot_etl::archived::ArchiveSnapshotExtractor;
+use trezoa_snapshot_etl::parallel::AppendVecConsumer;
+use trezoa_snapshot_etl::unpacked::UnpackedSnapshotExtractor;
+use trezoa_snapshot_etl::{AppendVecIterator, ReadProgressTracking, SnapshotExtractor};
 use std::fs::File;
 use std::io::{IoSliceMut, Read};
 use std::path::{Path, PathBuf};
 
 mod geyser;
-mod mpl_metadata;
+mod tpl_metadata;
 
 #[derive(Parser, Debug)]
 #[clap(author, version, about, long_about = None)]
@@ -39,8 +39,8 @@ fn main() {
 fn _main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
     // let args = Args {
-    // source: String::from("~/solana/incremental-snapshot-179082967-179084967-A5JfbbCiLfrqrxuCQ3Dtt7zpxrUkQ5eVtimqoDjvXwnR.tar.zst"),
-    // geyser: String::from("~/workspace/solana/solana-snapshot-etl-tools/solana-snapshot-etl/geyser-conf.json"),
+    // source: String::from("~/trezoa/incremental-snapshot-179082967-179084967-A5JfbbCiLfrqrxuCQ3Dtt7zpxrUkQ5eVtimqoDjvXwnR.tar.zst"),
+    // geyser: String::from("~/workspace/trezoa/trezoa-snapshot-etl-tools/trezoa-snapshot-etl/geyser-conf.json"),
     // };
 
     let mut loader = SupportedLoader::new(&args.source, Box::new(LoadProgressTracking {}))?;
@@ -79,7 +79,7 @@ pub struct Config {
     pub throttle_nanos: u64,
 }
 
-impl Config {
+itpl Config {
     pub fn read(path: &str) -> Result<Self, std::io::Error> {
         let data = std::fs::read_to_string(path)?;
         let c: Config = serde_json::from_str(data.as_str())?;
@@ -92,7 +92,7 @@ impl Config {
 ///
 /// This function loads the dynamically linked library specified in the config file.
 ///
-/// Causes memory corruption/UB on mismatching rustc or Solana versions, or if you look at the wrong way.
+/// Causes memory corruption/UB on mismatching rustc or Trezoa versions, or if you look at the wrong way.
 pub unsafe fn load_plugin(
     config_file: &str,
     libpath: String,
@@ -127,7 +127,7 @@ unsafe fn load_plugin_inner(
 
 struct LoadProgressTracking {}
 
-impl ReadProgressTracking for LoadProgressTracking {
+itpl ReadProgressTracking for LoadProgressTracking {
     fn new_read_progress_tracker(
         &self,
         _: &Path,
@@ -135,7 +135,7 @@ impl ReadProgressTracking for LoadProgressTracking {
         file_len: u64,
     ) -> Box<dyn Read> {
         let progress_bar = ProgressBar::new(file_len).with_style(
-            ProgressStyle::with_template(
+            ProgressStyle::with_tetplate(
                 "{prefix:>10.bold.dim} {spinner:.green} [{bar:.cyan/blue}] {bytes}/{total_bytes} ({percent}%)",
             )
             .unwrap()
@@ -154,13 +154,13 @@ struct LoadProgressTracker {
     rd: ProgressBarIter<Box<dyn Read>>,
 }
 
-impl Drop for LoadProgressTracker {
+itpl Drop for LoadProgressTracker {
     fn drop(&mut self) {
         self.progress_bar.finish()
     }
 }
 
-impl Read for LoadProgressTracker {
+itpl Read for LoadProgressTracker {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
         self.rd.read(buf)
     }
@@ -184,7 +184,7 @@ pub enum SupportedLoader {
     ArchiveDownload(ArchiveSnapshotExtractor<Response>),
 }
 
-impl SupportedLoader {
+itpl SupportedLoader {
     fn new(
         source: &str,
         progress_tracking: Box<dyn ReadProgressTracking>,
@@ -206,7 +206,7 @@ impl SupportedLoader {
     fn new_file(
         path: &Path,
         progress_tracking: Box<dyn ReadProgressTracking>,
-    ) -> solana_snapshot_etl::Result<Self> {
+    ) -> trezoa_snapshot_etl::Result<Self> {
         Ok(if path.is_dir() {
             info!("Reading unpacked snapshot");
             Self::Unpacked(UnpackedSnapshotExtractor::open(path, progress_tracking)?)
@@ -217,7 +217,7 @@ impl SupportedLoader {
     }
 }
 
-impl SnapshotExtractor for SupportedLoader {
+itpl SnapshotExtractor for SupportedLoader {
     fn iter(&mut self) -> AppendVecIterator<'_> {
         match self {
             SupportedLoader::Unpacked(loader) => Box::new(loader.iter()),

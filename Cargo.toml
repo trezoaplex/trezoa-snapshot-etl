@@ -1,5 +1,5 @@
 [workspace]
 members=[
-    "solana-geyser-zmq/solana-geyser-plugin-scaffold",
-    "solana-snapshot-etl",
+    "trezoa-geyser-zmq/trezoa-geyser-plugin-scaffold",
+    "trezoa-snapshot-etl",
 ]

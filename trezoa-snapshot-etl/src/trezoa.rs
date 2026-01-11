@@ -1,40 +1,40 @@
-// Copyright 2022 Solana Foundation.
+// Copyright 2022 Trezoa Foundation.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
+// you may not use this file except in cotpliance with the License.
 // You may obtain a copy of the License at
 //
 //     http://www.apache.org/licenses/LICENSE-2.0
 //
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or itplied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// This file contains code vendored from https://github.com/solana-labs/solana
+// This file contains code vendored from https://github.com/trezoa-labs/trezoa
 
 use bincode::Options;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
-use solana_frozen_abi_macro::AbiExample;
-use solana_runtime::account_storage::meta::StoredMetaWriteVersion;
-use solana_runtime::accounts_db::BankHashStats;
-use solana_runtime::ancestors::AncestorsForSerialization;
-use solana_runtime::blockhash_queue::BlockhashQueue;
-use solana_runtime::epoch_stakes::EpochStakes;
-use solana_runtime::rent_collector::RentCollector;
-use solana_runtime::stakes::Stakes;
-use solana_sdk::clock::{Epoch, UnixTimestamp};
-use solana_sdk::deserialize_utils::default_on_eof;
-use solana_sdk::epoch_schedule::EpochSchedule;
-use solana_sdk::fee_calculator::{FeeCalculator, FeeRateGovernor};
-use solana_sdk::hard_forks::HardForks;
-use solana_sdk::hash::Hash;
-use solana_sdk::inflation::Inflation;
-use solana_sdk::pubkey::Pubkey;
-use solana_sdk::slot_history::Slot;
-use solana_sdk::stake::state::Delegation;
+use trezoa_frozen_abi_macro::AbiExatple;
+use trezoa_runtime::account_storage::meta::StoredMetaWriteVersion;
+use trezoa_runtime::accounts_db::BankHashStats;
+use trezoa_runtime::ancestors::AncestorsForSerialization;
+use trezoa_runtime::blockhash_queue::BlockhashQueue;
+use trezoa_runtime::epoch_stakes::EpochStakes;
+use trezoa_runtime::rent_collector::RentCollector;
+use trezoa_runtime::stakes::Stakes;
+use trezoa_sdk::clock::{Epoch, UnixTimestamp};
+use trezoa_sdk::deserialize_utils::default_on_eof;
+use trezoa_sdk::epoch_schedule::EpochSchedule;
+use trezoa_sdk::fee_calculator::{FeeCalculator, FeeRateGovernor};
+use trezoa_sdk::hard_forks::HardForks;
+use trezoa_sdk::hash::Hash;
+use trezoa_sdk::inflation::Inflation;
+use trezoa_sdk::pubkey::Pubkey;
+use trezoa_sdk::slot_history::Slot;
+use trezoa_sdk::stake::state::Delegation;
 use std::collections::{HashMap, HashSet};
 use std::io::Read;
 
@@ -97,7 +97,7 @@ pub struct DeserializableVersionedBank {
     pub is_delta: bool,
 }
 
-#[derive(Clone, Default, Debug, Serialize, Deserialize, PartialEq, Eq, AbiExample)]
+#[derive(Clone, Default, Debug, Serialize, Deserialize, PartialEq, Eq, AbiExatple)]
 pub struct BankHashInfo {
     pub hash: Hash,
     pub snapshot_hash: Hash,

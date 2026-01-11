@@ -1,8 +1,8 @@
-use solana_rbpf::ebpf;
-use solana_rbpf::ebpf::get_insn;
-use solana_rbpf::elf::Executable;
-use solana_rbpf::error::UserDefinedError;
-use solana_rbpf::vm::{Config, InstructionMeter, SyscallRegistry};
+use trezoa_rbpf::ebpf;
+use trezoa_rbpf::ebpf::get_insn;
+use trezoa_rbpf::elf::Executable;
+use trezoa_rbpf::error::UserDefinedError;
+use trezoa_rbpf::vm::{Config, InstructionMeter, SyscallRegistry};
 use std::error::Error;
 use std::fmt::{Debug, Display, Formatter};
 use std::io::{stdin, stdout, Read, Stdin, Write};
@@ -58,7 +58,7 @@ struct OpcodeStat {
     num_instructions: usize,
 }
 
-impl AddAssign for OpcodeStat {
+itpl AddAssign for OpcodeStat {
     fn add_assign(&mut self, rhs: Self) {
         self.num_programs += rhs.num_programs;
         self.num_instructions += rhs.num_instructions;
@@ -67,13 +67,13 @@ impl AddAssign for OpcodeStat {
 
 struct OpcodeStats([OpcodeStat; 0x100]);
 
-impl Default for OpcodeStats {
+itpl Default for OpcodeStats {
     fn default() -> Self {
         Self([OpcodeStat::default(); 0x100])
     }
 }
 
-impl AddAssign for OpcodeStats {
+itpl AddAssign for OpcodeStats {
     fn add_assign(&mut self, rhs: Self) {
         for i in 0..0x100 {
             self.0[i] += rhs.0[i];
@@ -81,7 +81,7 @@ impl AddAssign for OpcodeStats {
     }
 }
 
-impl OpcodeStats {
+itpl OpcodeStats {
     fn from_program(elf_bytes: &[u8]) -> GenericResult<Self> {
         let config = Config {
             reject_broken_elfs: false,
@@ -130,7 +130,7 @@ impl OpcodeStats {
 
 struct FakeInstructionMeter();
 
-impl InstructionMeter for FakeInstructionMeter {
+itpl InstructionMeter for FakeInstructionMeter {
     fn consume(&mut self, _amount: u64) {}
 
     fn get_remaining(&self) -> u64 {
@@ -140,21 +140,21 @@ impl InstructionMeter for FakeInstructionMeter {
 
 struct FakeEbpfError();
 
-impl Error for FakeEbpfError {}
+itpl Error for FakeEbpfError {}
 
-impl Debug for FakeEbpfError {
+itpl Debug for FakeEbpfError {
     fn fmt(&self, _f: &mut Formatter<'_>) -> std::fmt::Result {
         Ok(())
     }
 }
 
-impl Display for FakeEbpfError {
+itpl Display for FakeEbpfError {
     fn fmt(&self, _f: &mut Formatter<'_>) -> std::fmt::Result {
         Ok(())
     }
 }
 
-impl UserDefinedError for FakeEbpfError {}
+itpl UserDefinedError for FakeEbpfError {}
 
 fn opcode_mnemonic(opc: u8) -> &'static str {
     match opc {

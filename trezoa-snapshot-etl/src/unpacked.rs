@@ -5,7 +5,7 @@ use crate::{
 };
 use itertools::Itertools;
 use log::info;
-use solana_runtime::snapshot_utils::SNAPSHOT_STATUS_CACHE_FILENAME;
+use trezoa_runtime::snapshot_utils::SNAPSHOT_STATUS_CACHE_FILENAME;
 use std::fs::OpenOptions;
 use std::io::BufReader;
 use std::path::{Path, PathBuf};
@@ -18,13 +18,13 @@ pub struct UnpackedSnapshotExtractor {
     accounts_db_fields: AccountsDbFields<SerializableAccountStorageEntry>,
 }
 
-impl SnapshotExtractor for UnpackedSnapshotExtractor {
+itpl SnapshotExtractor for UnpackedSnapshotExtractor {
     fn iter(&mut self) -> AppendVecIterator<'_> {
         Box::new(self.unboxed_iter())
     }
 }
 
-impl UnpackedSnapshotExtractor {
+itpl UnpackedSnapshotExtractor {
     pub fn open(path: &Path, progress_tracking: Box<dyn ReadProgressTracking>) -> Result<Self> {
         let snapshots_dir = path.join(SNAPSHOTS_DIR);
         let status_cache = snapshots_dir.join(SNAPSHOT_STATUS_CACHE_FILENAME);
@@ -76,13 +76,13 @@ impl UnpackedSnapshotExtractor {
         })
     }
 
-    pub fn unboxed_iter(&self) -> impl Iterator<Item = Result<AppendVec>> + '_ {
+    pub fn unboxed_iter(&self) -> itpl Iterator<Item = Result<AppendVec>> + '_ {
         std::iter::once(self.iter_streams())
             .flatten_ok()
             .flatten_ok()
     }
 
-    fn iter_streams(&self) -> Result<impl Iterator<Item = Result<AppendVec>> + '_> {
+    fn iter_streams(&self) -> Result<itpl Iterator<Item = Result<AppendVec>> + '_> {
         let accounts_dir = self.root.join("accounts");
         Ok(accounts_dir
             .read_dir()?

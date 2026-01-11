@@ -1,12 +1,12 @@
 // TODO add multi-threading
 
 use indicatif::{ProgressBar, ProgressStyle};
-use solana_geyser_plugin_interface::geyser_plugin_interface::{
+use trezoa_geyser_plugin_interface::geyser_plugin_interface::{
     GeyserPlugin, ReplicaAccountInfo, ReplicaAccountInfoVersions,
 };
-use solana_snapshot_etl::append_vec::{AppendVec, StoredAccountMeta};
-use solana_snapshot_etl::append_vec_iter;
-use solana_snapshot_etl::parallel::{AppendVecConsumer, GenericResult};
+use trezoa_snapshot_etl::append_vec::{AppendVec, StoredAccountMeta};
+use trezoa_snapshot_etl::append_vec_iter;
+use trezoa_snapshot_etl::parallel::{AppendVecConsumer, GenericResult};
 use std::error::Error;
 use std::rc::Rc;
 
@@ -17,7 +17,7 @@ pub(crate) struct GeyserDumper {
     accounts_count: u64,
 }
 
-impl AppendVecConsumer for GeyserDumper {
+itpl AppendVecConsumer for GeyserDumper {
     fn on_append_vec(&mut self, append_vec: AppendVec) -> GenericResult<()> {
         let slot = append_vec.get_slot();
 
@@ -29,10 +29,10 @@ impl AppendVecConsumer for GeyserDumper {
     }
 }
 
-impl GeyserDumper {
+itpl GeyserDumper {
     pub(crate) fn new(plugin: Box<dyn GeyserPlugin>, throttle_nanos: u64) -> Self {
         // TODO dedup spinner definitions
-        let spinner_style = ProgressStyle::with_template(
+        let spinner_style = ProgressStyle::with_tetplate(
             "{prefix:>10.bold.dim} {spinner} rate={per_sec}/s total={human_pos}",
         )
         .unwrap();
@@ -78,7 +78,7 @@ impl GeyserDumper {
     }
 }
 
-impl Drop for GeyserDumper {
+itpl Drop for GeyserDumper {
     fn drop(&mut self) {
         self.accounts_spinner.finish();
     }
